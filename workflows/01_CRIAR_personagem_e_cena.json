@@ -1,0 +1,1089 @@
+{
+ "last_node_id": 25,
+ "last_link_id": 16,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "UNETLoader",
+   "pos": [
+    -140,
+    1260
+   ],
+   "size": [
+    460,
+    82
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      1
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "UNETLoader"
+   },
+   "widgets_values": [
+    "krea2_turbo_fp8_scaled.safetensors",
+    "default"
+   ],
+   "title": "Krea 2 Turbo"
+  },
+  {
+   "id": 2,
+   "type": "CLIPLoader",
+   "pos": [
+    -140,
+    1360
+   ],
+   "size": [
+    460,
+    106
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      4,
+      5
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPLoader"
+   },
+   "widgets_values": [
+    "qwen3vl_4b_fp8_scaled.safetensors",
+    "krea2",
+    "default"
+   ],
+   "title": "Text encoder (Qwen3-VL)"
+  },
+  {
+   "id": 3,
+   "type": "VAELoader",
+   "pos": [
+    -140,
+    1486
+   ],
+   "size": [
+    460,
+    58
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      11
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAELoader"
+   },
+   "widgets_values": [
+    "qwen_image_vae.safetensors"
+   ],
+   "title": "VAE"
+  },
+  {
+   "id": 4,
+   "type": "LoraLoaderModelOnly",
+   "pos": [
+    -140,
+    420
+   ],
+   "size": [
+    460,
+    82
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 1
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      2
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoraLoaderModelOnly"
+   },
+   "widgets_values": [
+    "qualidade/krea2_Enhancer.safetensors",
+    0.6
+   ],
+   "title": "LoRA · QUALIDADE (Enhancer)",
+   "color": "#232",
+   "bgcolor": "#353"
+  },
+  {
+   "id": 5,
+   "type": "LoraLoaderModelOnly",
+   "pos": [
+    -140,
+    520
+   ],
+   "size": [
+    460,
+    82
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 4,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 2
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      14
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoraLoaderModelOnly"
+   },
+   "widgets_values": [
+    "qualidade/krea2_realism_lora.safetensors",
+    0.8
+   ],
+   "title": "LoRA · REALISMO",
+   "color": "#223",
+   "bgcolor": "#335"
+  },
+  {
+   "id": 6,
+   "type": "CLIPTextEncode",
+   "pos": [
+    400,
+    420
+   ],
+   "size": [
+    520,
+    420
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 4
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      6
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "3D animated movie style, a cheerful young farmer with messy brown hair, a straw hat, a green plaid shirt and blue overalls, cutting tall grass with a scythe in a sunny countryside field. A red wooden barn on the right side, a small wooden table near the barn door. Warm late-afternoon sunlight, soft shadows, wide shot, the whole character visible from head to toe."
+   ],
+   "title": "✍️ SEU PROMPT (em inglês)"
+  },
+  {
+   "id": 7,
+   "type": "CLIPTextEncode",
+   "pos": [
+    400,
+    860
+   ],
+   "size": [
+    520,
+    40
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 5
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      7
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    ""
+   ],
+   "title": "Negativo (não usado no Turbo)"
+  },
+  {
+   "id": 8,
+   "type": "ResolutionSelector",
+   "pos": [
+    1000,
+    420
+   ],
+   "size": [
+    380,
+    160
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "width",
+     "type": "INT",
+     "links": [
+      8
+     ]
+    },
+    {
+     "name": "height",
+     "type": "INT",
+     "links": [
+      9
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.26.0",
+    "Node name for S&R": "ResolutionSelector"
+   },
+   "widgets_values": [
+    "16:9 (Widescreen)",
+    1.0,
+    16
+   ],
+   "title": "Tamanho da imagem"
+  },
+  {
+   "id": 9,
+   "type": "EmptySD3LatentImage",
+   "pos": [
+    1000,
+    600
+   ],
+   "size": [
+    380,
+    40
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "width",
+     "type": "INT",
+     "widget": {
+      "name": "width"
+     },
+     "link": 8
+    },
+    {
+     "name": "height",
+     "type": "INT",
+     "widget": {
+      "name": "height"
+     },
+     "link": 9
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      10
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.26.0",
+    "Node name for S&R": "EmptySD3LatentImage"
+   },
+   "widgets_values": [
+    1024,
+    1024,
+    1
+   ]
+  },
+  {
+   "id": 10,
+   "type": "KSampler",
+   "pos": [
+    1460,
+    420
+   ],
+   "size": [
+    380,
+    270
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 3
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 6
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 7
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 10
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      12
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    20261210,
+    "randomize",
+    8,
+    1,
+    "euler_ancestral",
+    "bong_tangent",
+    1
+   ],
+   "title": "Gerar (Krea 2 Turbo)"
+  },
+  {
+   "id": 11,
+   "type": "VAEDecode",
+   "pos": [
+    1460,
+    710
+   ],
+   "size": [
+    380,
+    40
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 11,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 12
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 11
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      13
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 12,
+   "type": "SaveImage",
+   "pos": [
+    1920,
+    420
+   ],
+   "size": [
+    760,
+    480
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 13
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "cinai/imagens/cena"
+   ],
+   "title": "Resultado (salvo em output/cinai/imagens)"
+  },
+  {
+   "id": 14,
+   "type": "LoraLoaderModelOnly",
+   "pos": [
+    -140,
+    620
+   ],
+   "size": [
+    460,
+    82
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 4,
+   "title": "LoRA · ESTILO 3D ANIMADO",
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 14
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      15
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoraLoaderModelOnly"
+   },
+   "widgets_values": [
+    "estilo/disney3d_v1_000002250.safetensors",
+    0.8
+   ],
+   "color": "#223",
+   "bgcolor": "#335"
+  },
+  {
+   "id": 15,
+   "type": "LoraLoaderModelOnly",
+   "pos": [
+    -140,
+    720
+   ],
+   "size": [
+    460,
+    82
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 4,
+   "title": "LoRA · ESTILO ANIME",
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 15
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      16
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoraLoaderModelOnly"
+   },
+   "widgets_values": [
+    "estilo/blackrose_anime_krea2_v1.safetensors",
+    0.75
+   ],
+   "color": "#223",
+   "bgcolor": "#335"
+  },
+  {
+   "id": 16,
+   "type": "LoraLoaderModelOnly",
+   "pos": [
+    -140,
+    820
+   ],
+   "size": [
+    460,
+    82
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 4,
+   "title": "LoRA · ESTILO EXTRA (troque à vontade)",
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 16
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      3
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoraLoaderModelOnly"
+   },
+   "widgets_values": [
+    "estilo/horror-and-creepy-atmosphere-epoch-09.safetensors",
+    0.8
+   ],
+   "color": "#223",
+   "bgcolor": "#335"
+  },
+  {
+   "id": 17,
+   "type": "MarkdownNote",
+   "pos": [
+    -860,
+    0
+   ],
+   "size": [
+    640,
+    980
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "👋 COMECE AQUI",
+   "properties": {},
+   "widgets_values": [
+    "# 🎬 CinAI Studios\n## 01 · CRIAR PERSONAGEM E CENA\n\nBem-vindo ao estúdio! 🧡 Aqui começa **todo filme**.\n\n**O que este workflow faz:** cria uma imagem a partir de um texto. Essa imagem vira a **IMAGEM DE INÍCIO** da sua cena: o primeiro quadro do vídeo.\n\n**Dica de ouro:** descreva o personagem **sempre do mesmo jeito** (cabelo, roupa, cores). Salve esse texto num bloco de notas e reutilize em todas as cenas.\n\n### Siga os passos verdes, da esquerda para a direita:\n1. **PASSO 1** · escolha o estilo (LoRAs)\n2. **PASSO 2** · descreva a cena\n3. **PASSO 3** · escolha o tamanho\n4. **PASSO 4** · clique em **Executar**\n5. **PASSO 5** · veja e salve o resultado\n\n**Não gostou?** Rode de novo: cada vez sai uma versão diferente.\n\n**Próximo workflow:** `02_EDITAR_imagem_final_da_cena`, que pega esta imagem e cria a **IMAGEM DE FIM** da cena, com o mesmo personagem e o mesmo cenário.\n"
+   ],
+   "color": "#6b2550",
+   "bgcolor": "#2a1424"
+  },
+  {
+   "id": 18,
+   "type": "MarkdownNote",
+   "pos": [
+    -140,
+    0
+   ],
+   "size": [
+    460,
+    400
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "📌 Como usar",
+   "properties": {},
+   "widgets_values": [
+    "### PASSO 1 · Estilo e qualidade\nCada caixa é uma **LoRA**: um \"filtro inteligente\" que muda o estilo.\n- **Roxa** = desligada · **cinza** = ligada\n- Ligar/desligar: clique e aperte **Ctrl+B**\n- **strength_model** = força (0.5 = suave · 1.0 = forte)\n\nJá vem ligada a **Qualidade** (deixa tudo mais caprichado, em qualquer estilo).\n\nVeja as **receitas** lá embaixo: 3D, anime, realista, terror, aquarela...\n"
+   ],
+   "color": "#1f4a37",
+   "bgcolor": "#16261f"
+  },
+  {
+   "id": 19,
+   "type": "MarkdownNote",
+   "pos": [
+    400,
+    0
+   ],
+   "size": [
+    520,
+    400
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "📌 Como usar",
+   "properties": {},
+   "widgets_values": [
+    "### PASSO 2 · Descreva a cena\nEscreva em **inglês** (use o tradutor se precisar).\n\nOrdem que funciona:\n1. **Estilo** (ex.: `3D animated movie style,`)\n2. **Personagem** (idade, cabelo, roupa, cores)\n3. **O que ele está fazendo**\n4. **Cenário** (onde, o que tem em volta)\n5. **Luz e câmera** (sol da tarde, plano aberto, close...)\n\n💡 Para vídeo, prefira o personagem **inteiro no quadro** e espaço em volta para ele se mexer.\n"
+   ],
+   "color": "#1f4a37",
+   "bgcolor": "#16261f"
+  },
+  {
+   "id": 20,
+   "type": "MarkdownNote",
+   "pos": [
+    1000,
+    0
+   ],
+   "size": [
+    380,
+    400
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "📌 Como usar",
+   "properties": {},
+   "widgets_values": [
+    "### PASSO 3 · Tamanho\nEscolha a **mesma proporção** que o seu vídeo vai ter:\n- **16:9** → YouTube / horizontal (padrão)\n- **9:16** → Reels, TikTok, Shorts\n- **1:1** → quadrado\n\n**megapixels:** deixe em **1.0**. Não mexa em *múltiplo* (deixe 16).\n"
+   ],
+   "color": "#1f4a37",
+   "bgcolor": "#16261f"
+  },
+  {
+   "id": 21,
+   "type": "MarkdownNote",
+   "pos": [
+    1460,
+    0
+   ],
+   "size": [
+    380,
+    400
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "📌 Como usar",
+   "properties": {},
+   "widgets_values": [
+    "### PASSO 4 · Gerar\nClique em **Executar** (botão azul lá em cima).\n\nJá vem no ponto certo para o Krea 2 Turbo:\n- **steps 8 · cfg 1** → não mexa\n- **seed** → número da \"sorte\". Em *control after generate*:\n  - `randomize` = uma versão nova a cada clique (padrão)\n  - `fixed` = repete a mesma imagem (use quando gostar de uma e quiser só ajustar o texto)\n"
+   ],
+   "color": "#1f4a37",
+   "bgcolor": "#16261f"
+  },
+  {
+   "id": 22,
+   "type": "MarkdownNote",
+   "pos": [
+    1920,
+    0
+   ],
+   "size": [
+    760,
+    400
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "📌 Como usar",
+   "properties": {},
+   "widgets_values": [
+    "### PASSO 5 · Resultado\nA imagem aparece aqui e é salva em `output/cinai/imagens/`.\nPara baixar: clique com o botão direito na imagem → **Save Image**.\n\n✅ **Gostou?** Essa é a sua **IMAGEM DE INÍCIO**.\n➡️ Agora abra o `02_EDITAR_imagem_final_da_cena` para criar a **IMAGEM DE FIM**.\n\nQuer colocar o personagem em outro lugar ou com outra roupa? Veja os workflows `03` a `06`.\n"
+   ],
+   "color": "#1f4a37",
+   "bgcolor": "#16261f"
+  },
+  {
+   "id": 23,
+   "type": "MarkdownNote",
+   "pos": [
+    -140,
+    1130
+   ],
+   "size": [
+    460,
+    110
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "Modelos",
+   "properties": {},
+   "widgets_values": [
+    "### ⚙️ Modelos\nKrea 2 Turbo, text encoder e VAE.\n**Não precisa mexer aqui.**\n"
+   ],
+   "color": "#3a3a40",
+   "bgcolor": "#1e1e22"
+  },
+  {
+   "id": 24,
+   "type": "MarkdownNote",
+   "pos": [
+    400,
+    1130
+   ],
+   "size": [
+    1100,
+    760
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "🎨 Receitas de estilo",
+   "properties": {},
+   "widgets_values": [
+    "## 🎨 Receitas de estilo (quais LoRAs ligar)\n\nLigar/desligar uma LoRA: clique nela e aperte **Ctrl+B** (roxa = desligada).\nTrocar a LoRA de uma vaga: clique no nome do arquivo e escolha outra da lista.\n\n| Estilo | Ligue | Força | Comece o prompt com |\n|---|---|---|---|\n| **3D animado** | Qualidade + Estilo 3D | 0.6 + 0.8 | `3D animated movie style,` |\n| **Anime** | Qualidade + Anime | 0.6 + 0.75 | `Anime,` |\n| **Realista** | Qualidade + Realismo | 0.6 + 0.8 | (descreva como uma foto) |\n| **Terror** | Realismo + Terror | 0.6 + 0.8 | `horror, creepy atmosphere,` |\n| **Anime retrô** | troque uma vaga por `krea2_retroanime` | 1.0 | termine com `Purple retro anime style` |\n| **Aquarela** | troque uma vaga por `krea2_softwatercolor` | 1.0 | termine com `art deco watercolor style` |\n| **Desenho infantil** | troque uma vaga por `krea2_kidsdrawing` | 1.0 | termine com `naive expressive sketch style` |\n\n**Regras de ouro**\n- No máximo **3 LoRAs** ligadas ao mesmo tempo.\n- Somou mais de **2.0** de força? A imagem começa a ficar estranha. Abaixe.\n- Use **sempre o mesmo estilo** em todas as imagens de uma história. O vídeo copia o estilo da imagem.\n"
+   ],
+   "color": "#3b2d6e",
+   "bgcolor": "#1c1733"
+  },
+  {
+   "id": 25,
+   "type": "MarkdownNote",
+   "pos": [
+    1580,
+    1130
+   ],
+   "size": [
+    1100,
+    760
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "🧩 Arquivos e instalação local",
+   "properties": {},
+   "widgets_values": [
+    "## 🧩 O que este workflow usa (para rodar no seu PC)\n\nNo RunPod tudo já vem instalado. Esta parte é só para quem tem placa de vídeo boa em casa (recomendado: **16 GB de VRAM ou mais**).\n\n**Modelos** (coloque dentro de `ComfyUI/models/`):\n\n| Arquivo | Pasta | Onde baixar |\n|---|---|---|\n| krea2_turbo_fp8_scaled.safetensors | diffusion_models | huggingface.co/Comfy-Org/Krea-2 |\n| qwen3vl_4b_fp8_scaled.safetensors | text_encoders | huggingface.co/Comfy-Org/Krea-2 |\n| qwen_image_vae.safetensors | vae | huggingface.co/Comfy-Org/Krea-2 |\n\n**LoRAs:** todas em **huggingface.co/rbanzatti/cinai-studios** (aba *Files*), na pasta `imagem/loras/`.\nCopie as subpastas `qualidade`, `estilo` e `edicao` **inteiras** para dentro de `ComfyUI/models/loras/`.\n\n**Passo a passo rápido**\n1. Instale o **ComfyUI Desktop** (comfy.org/download).\n2. Baixe os arquivos e coloque nas pastas indicadas.\n3. Abra o ComfyUI e arraste este workflow (.json) para a tela.\n4. Nó vermelho? **Manager → Install Missing Custom Nodes** e reinicie.\n5. Aperte **R** para atualizar a lista de modelos.\n\n⚠️ Licença: Krea 2 e as LoRAs seguem a *Krea 2 Community License*. Créditos dos autores em huggingface.co/rbanzatti/cinai-studios.\n"
+   ],
+   "color": "#3b2d6e",
+   "bgcolor": "#1c1733"
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   4,
+   0,
+   "MODEL"
+  ],
+  [
+   2,
+   4,
+   0,
+   5,
+   0,
+   "MODEL"
+  ],
+  [
+   3,
+   16,
+   0,
+   10,
+   0,
+   "MODEL"
+  ],
+  [
+   4,
+   2,
+   0,
+   6,
+   0,
+   "CLIP"
+  ],
+  [
+   5,
+   2,
+   0,
+   7,
+   0,
+   "CLIP"
+  ],
+  [
+   6,
+   6,
+   0,
+   10,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   7,
+   7,
+   0,
+   10,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   8,
+   8,
+   0,
+   9,
+   0,
+   "INT"
+  ],
+  [
+   9,
+   8,
+   1,
+   9,
+   1,
+   "INT"
+  ],
+  [
+   10,
+   9,
+   0,
+   10,
+   3,
+   "LATENT"
+  ],
+  [
+   11,
+   3,
+   0,
+   11,
+   1,
+   "VAE"
+  ],
+  [
+   12,
+   10,
+   0,
+   11,
+   0,
+   "LATENT"
+  ],
+  [
+   13,
+   11,
+   0,
+   12,
+   0,
+   "IMAGE"
+  ],
+  [
+   14,
+   5,
+   0,
+   14,
+   0,
+   "MODEL"
+  ],
+  [
+   15,
+   14,
+   0,
+   15,
+   0,
+   "MODEL"
+  ],
+  [
+   16,
+   15,
+   0,
+   16,
+   0,
+   "MODEL"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "PASSO 1 · ESTILO",
+   "bounding": [
+    -170,
+    -70,
+    520,
+    1080
+   ],
+   "color": "#2f6b4f",
+   "font_size": 26,
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "PASSO 2 · DESCREVA A CENA",
+   "bounding": [
+    370,
+    -70,
+    580,
+    1080
+   ],
+   "color": "#2f6b4f",
+   "font_size": 26,
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "PASSO 3 · TAMANHO",
+   "bounding": [
+    970,
+    -70,
+    440,
+    1080
+   ],
+   "color": "#2f6b4f",
+   "font_size": 26,
+   "flags": {}
+  },
+  {
+   "id": 4,
+   "title": "PASSO 4 · GERAR",
+   "bounding": [
+    1430,
+    -70,
+    440,
+    1080
+   ],
+   "color": "#2f6b4f",
+   "font_size": 26,
+   "flags": {}
+  },
+  {
+   "id": 5,
+   "title": "PASSO 5 · RESULTADO",
+   "bounding": [
+    1890,
+    -70,
+    820,
+    1080
+   ],
+   "color": "#2f6b4f",
+   "font_size": 26,
+   "flags": {}
+  },
+  {
+   "id": 6,
+   "title": "BEM-VINDO AO CINAI STUDIOS",
+   "bounding": [
+    -890,
+    -70,
+    700,
+    1080
+   ],
+   "color": "#8a2f62",
+   "font_size": 26,
+   "flags": {}
+  },
+  {
+   "id": 7,
+   "title": "MODELOS · não mexer",
+   "bounding": [
+    -170,
+    1060,
+    520,
+    860
+   ],
+   "color": "#44444c",
+   "font_size": 26,
+   "flags": {}
+  },
+  {
+   "id": 8,
+   "title": "CONSULTA · receitas de estilo e instalação no seu PC",
+   "bounding": [
+    370,
+    1060,
+    2340,
+    860
+   ],
+   "color": "#4b3a8c",
+   "font_size": 26,
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.5,
+   "offset": [
+    860,
+    80
+   ]
+  }
+ },
+ "version": 0.4
+}

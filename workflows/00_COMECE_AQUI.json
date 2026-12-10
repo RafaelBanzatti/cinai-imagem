@@ -1,0 +1,192 @@
+{
+ "last_node_id": 5,
+ "last_link_id": 0,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "MarkdownNote",
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    700,
+    520
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "👋 BEM-VINDO",
+   "properties": {},
+   "widgets_values": [
+    "# 🎬 CinAI Studios\n## Template de IMAGEM\n\nBem-vindo ao seu estúdio de cinema com IA! 🧡\n\nAqui você cria **todas as imagens do seu filme**: os personagens, os cenários e, principalmente, as **imagens de início e de fim** de cada cena. Depois, no template **CinAI Vídeo**, a IA anima essas imagens com movimento, som e fala.\n\n**Como abrir um workflow:** menu **Workflows** (à esquerda) → clique no nome.\n**Como rodar:** ajuste os passos verdes e clique em **Executar** (botão azul, lá em cima).\n**Onde ficam as imagens:** `output/cinai/imagens/` (veja no Jupyter ou clique com o botão direito → Save Image).\n"
+   ],
+   "color": "#6b2550",
+   "bgcolor": "#2a1424"
+  },
+  {
+   "id": 2,
+   "type": "MarkdownNote",
+   "pos": [
+    780,
+    0
+   ],
+   "size": [
+    900,
+    720
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "🗺️ Trilha",
+   "properties": {},
+   "widgets_values": [
+    "## 🗺️ A trilha do estúdio (de cima para baixo)\n\n| # | Workflow | Para que serve |\n|---|---|---|\n| 01 | **CRIAR personagem e cena** | Cria a **imagem de início** da cena |\n| 02 | **EDITAR imagem final da cena** | Cria a **imagem de fim** (mesmo personagem, ação final) |\n| 03 | EDITAR trocar roupa | Opcional: muda a roupa |\n| 04 | EDITAR trocar cenário | Opcional: leva o personagem para outro lugar |\n| 05 | EDITAR remover objeto ou pessoa | Opcional: limpa a imagem |\n| 06 | EDITAR mudar luz e horário | Opcional: dia → noite, chuva, neblina |\n| 07 | EXTRA copiar pose de outra foto | Opcional: copia pose e ângulo de uma referência |\n| 08 | **PRONTO levar para o vídeo** | Checklist antes de ir para o vídeo |\n\n### O caminho mais rápido para uma cena\n**01** (início) → **02** (fim) → template **CinAI Vídeo** → `01_ANIMAR_cena_do_inicio_ao_fim`\n\n### O segredo para um filme inteiro\nA **imagem de fim** de uma cena vira a **imagem de início** da próxima. Assim as cenas se encaixam perfeitamente.\n"
+   ],
+   "color": "#1f4a37",
+   "bgcolor": "#16261f"
+  },
+  {
+   "id": 3,
+   "type": "MarkdownNote",
+   "pos": [
+    0,
+    680
+   ],
+   "size": [
+    700,
+    460
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "🎨 Tela e atalhos",
+   "properties": {},
+   "widgets_values": [
+    "## 🎨 Entendendo a tela\n- 🩷 **Rosa** · boas-vindas e explicação do workflow\n- 🟢 **Verde** · os PASSOS, que você segue da esquerda para a direita\n- ⚫ **Cinza** · modelos: não precisa mexer\n- 🟣 **Roxo** · consulta: receitas de estilo e instalação no PC\n- Caixa **roxa forte** dentro de um passo = LoRA **desligada** (Ctrl+B liga)\n\n## ⌨️ Atalhos úteis\n- **Ctrl+B** · liga/desliga um nó (LoRA)\n- **Ctrl+Enter** · executa\n- **R** · atualiza a lista de modelos/LoRAs\n- **Roda do mouse** · zoom · **arrastar o fundo** · mover a tela\n- **Botão direito na imagem → Save Image** · baixar\n"
+   ],
+   "color": "#3a3a40",
+   "bgcolor": "#1e1e22"
+  },
+  {
+   "id": 4,
+   "type": "MarkdownNote",
+   "pos": [
+    1760,
+    0
+   ],
+   "size": [
+    900,
+    640
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "🎨 Receitas de estilo",
+   "properties": {},
+   "widgets_values": [
+    "## 🎨 Receitas de estilo (quais LoRAs ligar)\n\nLigar/desligar uma LoRA: clique nela e aperte **Ctrl+B** (roxa = desligada).\nTrocar a LoRA de uma vaga: clique no nome do arquivo e escolha outra da lista.\n\n| Estilo | Ligue | Força | Comece o prompt com |\n|---|---|---|---|\n| **3D animado** | Qualidade + Estilo 3D | 0.6 + 0.8 | `3D animated movie style,` |\n| **Anime** | Qualidade + Anime | 0.6 + 0.75 | `Anime,` |\n| **Realista** | Qualidade + Realismo | 0.6 + 0.8 | (descreva como uma foto) |\n| **Terror** | Realismo + Terror | 0.6 + 0.8 | `horror, creepy atmosphere,` |\n| **Anime retrô** | troque uma vaga por `krea2_retroanime` | 1.0 | termine com `Purple retro anime style` |\n| **Aquarela** | troque uma vaga por `krea2_softwatercolor` | 1.0 | termine com `art deco watercolor style` |\n| **Desenho infantil** | troque uma vaga por `krea2_kidsdrawing` | 1.0 | termine com `naive expressive sketch style` |\n\n**Regras de ouro**\n- No máximo **3 LoRAs** ligadas ao mesmo tempo.\n- Somou mais de **2.0** de força? A imagem começa a ficar estranha. Abaixe.\n- Use **sempre o mesmo estilo** em todas as imagens de uma história. O vídeo copia o estilo da imagem.\n"
+   ],
+   "color": "#3b2d6e",
+   "bgcolor": "#1c1733"
+  },
+  {
+   "id": 5,
+   "type": "MarkdownNote",
+   "pos": [
+    1760,
+    720
+   ],
+   "size": [
+    900,
+    720
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "🧩 Arquivos e instalação local",
+   "properties": {},
+   "widgets_values": [
+    "## 🧩 O que este workflow usa (para rodar no seu PC)\n\nNo RunPod tudo já vem instalado. Esta parte é só para quem tem placa de vídeo boa em casa (recomendado: **16 GB de VRAM ou mais**).\n\n**Modelos** (coloque dentro de `ComfyUI/models/`):\n\n| Arquivo | Pasta | Onde baixar |\n|---|---|---|\n| krea2_turbo_fp8_scaled.safetensors | diffusion_models | huggingface.co/Comfy-Org/Krea-2 |\n| qwen3vl_4b_fp8_scaled.safetensors | text_encoders | huggingface.co/Comfy-Org/Krea-2 |\n| qwen_image_vae.safetensors | vae | huggingface.co/Comfy-Org/Krea-2 |\n\n**LoRAs:** todas em **huggingface.co/rbanzatti/cinai-studios** (aba *Files*), na pasta `imagem/loras/`.\nCopie as subpastas `qualidade`, `estilo` e `edicao` **inteiras** para dentro de `ComfyUI/models/loras/`.\n\n**Passo a passo rápido**\n1. Instale o **ComfyUI Desktop** (comfy.org/download).\n2. Baixe os arquivos e coloque nas pastas indicadas.\n3. Abra o ComfyUI e arraste este workflow (.json) para a tela.\n4. Nó vermelho? **Manager → Install Missing Custom Nodes** e reinicie.\n5. Aperte **R** para atualizar a lista de modelos.\n\n⚠️ Licença: Krea 2 e as LoRAs seguem a *Krea 2 Community License*. Créditos dos autores em huggingface.co/rbanzatti/cinai-studios.\n"
+   ],
+   "color": "#3b2d6e",
+   "bgcolor": "#1c1733"
+  }
+ ],
+ "links": [],
+ "groups": [
+  {
+   "id": 1,
+   "title": "BEM-VINDO AO CINAI STUDIOS",
+   "bounding": [
+    -30,
+    -70,
+    760,
+    620
+   ],
+   "color": "#8a2f62",
+   "font_size": 26,
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "A TRILHA DO ESTÚDIO",
+   "bounding": [
+    750,
+    -70,
+    960,
+    820
+   ],
+   "color": "#2f6b4f",
+   "font_size": 26,
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "COMO LER A TELA",
+   "bounding": [
+    -30,
+    610,
+    760,
+    560
+   ],
+   "color": "#44444c",
+   "font_size": 26,
+   "flags": {}
+  },
+  {
+   "id": 4,
+   "title": "CONSULTA",
+   "bounding": [
+    1730,
+    -70,
+    960,
+    1540
+   ],
+   "color": "#4b3a8c",
+   "font_size": 26,
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.6,
+   "offset": [
+    80,
+    80
+   ]
+  }
+ },
+ "version": 0.4
+}

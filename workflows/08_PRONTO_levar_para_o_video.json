@@ -1,0 +1,57 @@
+{
+ "last_node_id": 1,
+ "last_link_id": 0,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "MarkdownNote",
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    900,
+    820
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "✅ PRONTO",
+   "properties": {},
+   "widgets_values": [
+    "# 🎬 CinAI Studios\n## 08 · PRONTO · LEVAR PARA O VÍDEO\n\nParabéns! 🎉 Se você chegou aqui, as imagens da sua cena estão prontas.\n\n### ✅ Checklist antes de ir para o vídeo\n- [ ] Tenho a **imagem de início** e a **imagem de fim** de cada cena\n- [ ] As duas têm o **mesmo personagem** (rosto, cabelo, roupa)\n- [ ] As duas têm o **mesmo estilo** (3D, anime, realista...)\n- [ ] As duas têm a **mesma proporção** (ex.: 16:9 ou 9:16)\n- [ ] A imagem de fim de uma cena é a imagem de início da próxima\n- [ ] Nada estranho na imagem (mãos, objetos a mais) → se tiver, use o `05`\n\n### 📦 Como levar as imagens para o template de vídeo\n1. Baixe as imagens: botão direito → **Save Image**, ou pelo Jupyter, na pasta `output/cinai/imagens/`\n2. **Desligue este pod** (Terminate) para não pagar à toa\n3. Suba o template **CinAI Vídeo**\n4. Abra `01_ANIMAR_cena_do_inicio_ao_fim` e suba as duas imagens\n\n💡 **Dica de organização:** renomeie as imagens assim:\n`cena01_inicio.png`, `cena01_fim.png`, `cena02_inicio.png`...\n"
+   ],
+   "color": "#6b2550",
+   "bgcolor": "#2a1424"
+  }
+ ],
+ "links": [],
+ "groups": [
+  {
+   "id": 1,
+   "title": "SUAS IMAGENS ESTÃO PRONTAS",
+   "bounding": [
+    -30,
+    -70,
+    960,
+    920
+   ],
+   "color": "#8a2f62",
+   "font_size": 26,
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.6,
+   "offset": [
+    80,
+    80
+   ]
+  }
+ },
+ "version": 0.4
+}
